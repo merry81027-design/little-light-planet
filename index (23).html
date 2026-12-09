@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10182d" />
+  <meta name="description" content="微光星球｜在平凡的日子裡，遇見來自同學們的小小幸福。" />
+  <title>微光星球 Little Light Planet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #10182d;
+      --night-2: #17223d;
+      --night-3: #202d4c;
+      --ink: #f4f0e8;
+      --muted: #aab4ca;
+      --muted-2: #7f8ba7;
+      --gold: #e7d3a4;
+      --gold-soft: #bda978;
+      --lavender: #b8b2db;
+      --line: rgba(206, 213, 233, .16);
+      --card: rgba(31, 44, 73, .72);
+      --serif: "Noto Serif TC", serif;
+      --sans: "Noto Sans TC", "DM Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 400;
+      background:
+        radial-gradient(ellipse at 50% 9%, rgba(83, 91, 139, .28), transparent 38%),
+        radial-gradient(ellipse at 12% 48%, rgba(75, 88, 135, .12), transparent 30%),
+        radial-gradient(ellipse at 90% 70%, rgba(112, 91, 142, .11), transparent 28%),
+        linear-gradient(180deg, #10182d 0%, #141d35 48%, #10182d 100%);
+      overflow-x: hidden;
+    }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .page-shell { position: relative; isolation: isolate; min-height: 100vh; overflow: hidden; }
+    .star-field { position: absolute; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+    .star-dot {
+      position: absolute; width: 2px; height: 2px; border-radius: 50%;
+      background: rgba(244, 240, 232, .8); box-shadow: 0 0 8px rgba(231, 211, 164, .6);
+      animation: twinkle var(--duration, 4s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s); opacity: var(--opacity, .55);
+    }
+    .star-dot.large { width: 3px; height: 3px; }
+    @keyframes twinkle { from { opacity: .18; transform: scale(.75); } to { opacity: .95; transform: scale(1.35); } }
+    .container { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    header {
+      position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between;
+      padding: 27px 0 19px; border-bottom: 1px solid rgba(206, 213, 233, .11);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .brand-mark {
+      width: 35px; height: 35px; border: 1px solid rgba(231, 211, 164, .52); border-radius: 50%;
+      display: grid; place-items: center; color: var(--gold); font-size: 17px;
+      box-shadow: 0 0 22px rgba(231, 211, 164, .13), inset 0 0 12px rgba(231, 211, 164, .08);
+    }
+    .brand-name { font-family: var(--serif); font-size: 19px; letter-spacing: .12em; line-height: 1.1; }
+    .brand-en { color: var(--muted-2); font: 10px "DM Sans", sans-serif; letter-spacing: .22em; margin-top: 5px; }
+    nav { display: flex; align-items: center; gap: 30px; }
+    nav a { color: #b4bdd0; text-decoration: none; font-size: 12px; letter-spacing: .08em; transition: color .2s ease; }
+    nav a:hover { color: var(--gold); }
+    .hero { position: relative; padding: 67px 0 45px; text-align: center; }
+    .eyebrow { color: var(--gold); font: 10px "DM Sans", sans-serif; letter-spacing: .3em; text-transform: uppercase; }
+    h1 { margin: 18px 0 13px; font-family: var(--serif); font-size: clamp(32px, 5vw, 51px); font-weight: 400; letter-spacing: .14em; line-height: 1.35; }
+    .hero-sub { margin: 0 auto; max-width: 530px; color: #b1bad0; font-size: 14px; line-height: 2; letter-spacing: .04em; font-weight: 300; }
+    .planet-stage { position: relative; width: min(560px, 100%); height: 350px; margin: 22px auto 0; display: grid; place-items: center; }
+    .orbit { position: absolute; border: 1px solid rgba(185, 191, 220, .19); border-radius: 50%; transform: rotate(-17deg); }
+    .orbit.one { width: 405px; height: 150px; }
+    .orbit.two { width: 490px; height: 205px; transform: rotate(21deg); border-color: rgba(231, 211, 164, .13); }
+    .orbit.three { width: 310px; height: 110px; transform: rotate(52deg); border-color: rgba(185, 191, 220, .12); }
+    .planet-halo { position: absolute; width: 250px; height: 250px; border-radius: 50%; background: radial-gradient(circle, rgba(154, 158, 209, .18) 0%, rgba(101, 112, 171, .1) 43%, transparent 70%); filter: blur(7px); }
+    .planet {
+      position: relative; width: 188px; height: 188px; border-radius: 50%; overflow: hidden;
+      background:
+        radial-gradient(circle at 29% 24%, rgba(245, 239, 227, .9) 0 1%, transparent 4%),
+        radial-gradient(ellipse at 31% 26%, rgba(189, 190, 224, .95) 0%, rgba(123, 133, 180, .8) 17%, transparent 34%),
+        radial-gradient(ellipse at 68% 72%, #323e6a 0%, #252f58 32%, transparent 58%),
+        radial-gradient(circle at 42% 38%, #7d83ae 0%, #515d8a 42%, #29365e 72%, #1c294d 100%);
+      box-shadow: inset -24px -18px 38px rgba(4, 9, 25, .52), inset 12px 10px 25px rgba(222, 222, 248, .16), 0 0 55px rgba(124, 137, 194, .22), 0 0 105px rgba(124, 137, 194, .12);
+      animation: planetFloat 7s ease-in-out infinite;
+      transition: filter .5s ease, transform .7s cubic-bezier(.2,.8,.2,1);
+    }
+    .planet::before {
+      content: ""; position: absolute; inset: 13% 9% 47% 13%; border-radius: 50%;
+      background: linear-gradient(150deg, rgba(238, 232, 224, .19), rgba(190, 194, 222, .02));
+      transform: rotate(-25deg); filter: blur(6px);
+    }
+    .planet::after {
+      content: ""; position: absolute; width: 125%; height: 30%; left: -10%; top: 46%; border-radius: 50%;
+      border-top: 8px solid rgba(204, 196, 220, .12); transform: rotate(-24deg); filter: blur(4px);
+    }
+    .planet-core { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 28% 25%, transparent 20%, rgba(9, 15, 34, .12) 62%, rgba(5, 10, 25, .48) 100%); }
+    .satellite { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #e8d6ad; box-shadow: 0 0 12px 4px rgba(231, 211, 164, .34); top: 48px; right: calc(50% - 206px); animation: satelliteDrift 8s ease-in-out infinite; }
+    .satellite.small { width: 5px; height: 5px; top: auto; bottom: 72px; right: calc(50% - 160px); background: #c6c4e4; box-shadow: 0 0 10px 3px rgba(198, 196, 228, .3); animation-delay: -3s; }
+    .cross-star { position: absolute; color: rgba(231, 211, 164, .85); font-size: 19px; text-shadow: 0 0 14px rgba(231, 211, 164, .55); }
+    .cross-star.a { top: 56px; left: calc(50% - 200px); }
+    .cross-star.b { bottom: 66px; right: calc(50% - 220px); font-size: 13px; color: #c8c7e4; }
+    @keyframes planetFloat { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+    @keyframes satelliteDrift { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-13px,9px); } }
+
+    /* 一顆微光輕輕劃過星球，不使用強烈爆光或大量粒子 */
+    .meteor-layer { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+    .meteor {
+      /* 流星頭在左下、光尾延伸至右上；移動方向與光尾一致，避免看起來像倒著飛。 */
+      position: absolute; top: 9%; right: 5%; width: 122px; height: 2px; border-radius: 50%;
+      opacity: 0; transform: translate3d(0,0,0) rotate(-35deg) scaleX(.72); transform-origin: right center;
+      background: linear-gradient(90deg, rgba(255,246,220,.98) 0%, rgba(225,222,244,.78) 17%, rgba(178,190,232,.3) 58%, transparent 100%);
+      box-shadow: 0 0 7px rgba(226,218,196,.42), 0 0 16px rgba(169,177,226,.2);
+    }
+    .meteor::after {
+      content: ""; position: absolute; left: -3px; top: 50%; width: 5px; height: 5px; border-radius: 50%;
+      transform: translateY(-50%); background: #fff5d9; box-shadow: 0 0 8px 2px rgba(245,224,177,.7);
+    }
+    .planet-stage.meteor-active .meteor { animation: meteorPass 1.45s cubic-bezier(.38,.04,.26,1) both; }
+    .planet-stage.meteor-active .planet { animation: planetGlimmer 1.45s ease-out both; }
+    .planet-stage.meteor-active .planet-halo { animation: haloPulse 1.45s ease-out both; }
+    @keyframes meteorPass {
+      0% { opacity: 0; transform: translate3d(0,0,0) rotate(-35deg) scaleX(.62); }
+      14% { opacity: .92; }
+      68% { opacity: .82; }
+      100% { opacity: 0; transform: translate3d(-180px,92px,0) rotate(-35deg) scaleX(1); }
+    }
+    @keyframes planetGlimmer {
+      0%,100% { filter: brightness(1) saturate(1); box-shadow: inset -24px -18px 38px rgba(4, 9, 25, .52), inset 12px 10px 25px rgba(222, 222, 248, .16), 0 0 55px rgba(124, 137, 194, .22), 0 0 105px rgba(124, 137, 194, .12); }
+      48% { filter: brightness(1.22) saturate(1.12); box-shadow: inset -24px -18px 38px rgba(4, 9, 25, .42), inset 12px 10px 25px rgba(242, 232, 248, .2), 0 0 72px rgba(192, 190, 226, .34), 0 0 120px rgba(124, 137, 194, .2); }
+    }
+    @keyframes haloPulse { 0% { transform: scale(.88); opacity: .35; } 55% { transform: scale(1.13); opacity: .92; } 100% { transform: scale(1); opacity: .65; } }
+    /* 流星劃過後，整個夜空短暫亮起；幸福文字像微光一樣浮現，再慢慢融回夜色。 */
+    .sky-flash {
+      position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0;
+      background:
+        radial-gradient(ellipse at 50% 38%, rgba(255, 245, 220, .34) 0%, rgba(205, 211, 239, .13) 36%, transparent 76%),
+        rgba(245, 243, 234, .13);
+      mix-blend-mode: screen;
+    }
+    /* 夜空亮度與流星使用同一條時間軸：流星接近時微亮、掠過星球時達到亮點，再同步柔和退去。 */
+    .sky-flash.active { animation: skyWideFlash 1.45s cubic-bezier(.34,.08,.28,1) both; }
+    @keyframes skyWideFlash {
+      0% { opacity: 0; }
+      12% { opacity: .08; }
+      34% { opacity: .22; }
+      52% { opacity: .38; }
+      68% { opacity: .25; }
+      84% { opacity: .09; }
+      100% { opacity: 0; }
+    }
+    .joy-card.card-enter { animation: skyMessageJourney 9s ease-in-out both; }
+    .joy-card.card-enter .card-top,
+    .joy-card.card-enter .card-content,
+    .joy-card.card-enter .card-foot { animation: wordsArrive 1.9s cubic-bezier(.2,.72,.24,1) both; }
+    .joy-card.card-enter .card-content { animation-delay: .18s; }
+    .joy-card.card-enter .card-foot { animation-delay: .36s; }
+    @keyframes skyMessageJourney {
+      0% { opacity: 0; transform: translateY(12px) scale(.99); filter: blur(7px); }
+      14% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      70% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      100% { opacity: 0; transform: translateY(-7px) scale(1.01); filter: blur(3px); }
+    }
+    @keyframes wordsArrive { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+    .main-action {
+      position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-width: 230px; border: 1px solid rgba(231, 211, 164, .66); border-radius: 999px;
+      padding: 14px 25px; color: #f7eedb; background: linear-gradient(120deg, rgba(69, 79, 121, .82), rgba(46, 58, 94, .9));
+      box-shadow: 0 8px 30px rgba(5, 10, 24, .2), inset 0 0 18px rgba(231, 211, 164, .05);
+      letter-spacing: .11em; font-size: 13px; cursor: pointer; overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .main-action::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.13) 48%, transparent 72%); transform: translateX(-120%); transition: transform .65s ease; }
+    .main-action:hover { transform: translateY(-2px); box-shadow: 0 10px 38px rgba(5, 10, 24, .32), 0 0 24px rgba(231, 211, 164, .12); background: linear-gradient(120deg, rgba(82, 92, 137, .9), rgba(55, 68, 107, .95)); border-color: rgba(245, 225, 180, .88); }
+    .main-action:hover::before { transform: translateX(120%); }
+    .main-action:active { transform: translateY(1px) scale(.975); box-shadow: 0 3px 12px rgba(5, 10, 24, .28), inset 0 2px 8px rgba(5,10,24,.22); }
+    .main-action:disabled { opacity: .7; cursor: wait; transform: none; }
+    .action-star { color: var(--gold); font-size: 16px; transition: transform .25s ease, text-shadow .25s ease; }
+    .main-action:hover .action-star { transform: rotate(35deg) scale(1.18); text-shadow: 0 0 11px rgba(231,211,164,.8); }
+    .main-action:disabled .action-star { animation: waitingSpark .9s ease-in-out infinite alternate; }
+    @keyframes waitingSpark { to { opacity: .45; transform: scale(.78); } }
+    .hero-hint { color: #8995b0; font-size: 11px; letter-spacing: .08em; margin-top: 13px; }
+    .reveal-wrap { width: min(620px, calc(100% - 32px)); margin: -4px auto 0; min-height: 0; }
+    .joy-card {
+      position: relative; border: 0; border-radius: 0; padding: 0 18px; margin: 0 auto;
+      background: transparent; color: var(--ink); box-shadow: none; text-align: center;
+      transform: translateY(12px) scale(.99); opacity: 0; pointer-events: none; max-height: 0; overflow: hidden;
+      transition: opacity .8s ease, transform .8s ease, max-height .9s ease, padding .7s ease, margin .7s ease;
+    }
+    .joy-card.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: none; max-height: 460px; padding: 24px 18px 18px; margin: 0 auto 10px; }
+    .joy-card::before { content: "✧"; position: absolute; right: 50%; top: 0; transform: translateX(50%); color: var(--gold); font-size: 19px; text-shadow: 0 0 18px rgba(231, 211, 164, .8); }
+    .card-top { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; }
+    .card-kicker { color: rgba(214, 198, 161, .82); font: 9px "DM Sans", sans-serif; letter-spacing: .25em; }
+    .card-category { color: #c6c4df; border: 0; border-radius: 0; padding: 0; font-size: 10px; letter-spacing: .15em; }
+    .card-content { max-width: 620px; margin: 0 auto; color: #f5f0e5; font-family: var(--serif); font-size: clamp(20px, 3.2vw, 27px); font-weight: 400; text-align: center; line-height: 1.95; padding: 15px 3px 18px; letter-spacing: .055em; overflow-wrap: anywhere; text-shadow: 0 0 18px rgba(224, 219, 242, .24), 0 0 38px rgba(194, 187, 229, .15); }
+    .card-foot { display: flex; align-items: center; justify-content: center; gap: 8px; color: #9da8c1; font-size: 10px; letter-spacing: .12em; }
+    .card-foot span { color: var(--gold); text-shadow: 0 0 12px rgba(231, 211, 164, .6); }
+    .reveal-actions { display: flex; justify-content: center; gap: 10px; margin-bottom: 38px; opacity: 0; max-height: 0; overflow: hidden; transition: opacity .75s ease, max-height .75s ease; }
+    .reveal-actions.show { opacity: 1; max-height: 60px; }
+    .soft-button { position: relative; overflow: hidden; border: 1px solid rgba(193, 199, 220, .28); border-radius: 99px; padding: 9px 16px; color: #c0c8da; background: rgba(35, 48, 78, .62); font-size: 11px; letter-spacing: .08em; cursor: pointer; transition: transform .18s ease, border-color .2s ease, color .2s ease, background .2s ease, box-shadow .2s ease; }
+    .soft-button:hover { border-color: rgba(231, 211, 164, .6); color: var(--gold); background: rgba(54, 65, 98, .8); box-shadow: 0 4px 18px rgba(4,9,22,.18); transform: translateY(-1px); }
+    .soft-button:active { transform: scale(.96); background: rgba(75, 83, 119, .8); }
+    .ripple { position: absolute; z-index: 0; width: 8px; height: 8px; border-radius: 50%; background: rgba(245, 232, 199, .28); transform: translate(-50%,-50%) scale(0); pointer-events: none; animation: rippleWave .58s ease-out forwards; }
+    @keyframes rippleWave { to { opacity: 0; transform: translate(-50%,-50%) scale(17); } }
+    .section { position: relative; padding: 67px 0 74px; }
+    .section-head { text-align: center; margin-bottom: 32px; }
+    .section-kicker { color: var(--gold-soft); font: 10px "DM Sans", sans-serif; letter-spacing: .26em; }
+    h2 { margin: 10px 0 9px; font: 400 clamp(23px, 3vw, 30px)/1.5 var(--serif); letter-spacing: .12em; }
+    .section-description { color: #929eb8; font-size: 12px; letter-spacing: .06em; line-height: 1.9; margin: 0; }
+    .universe-map { position: relative; isolation: isolate; padding: 13px 8px 18px; }
+    .universe-map::before, .universe-map::after { content: ""; position: absolute; z-index: -1; left: 7%; right: 7%; top: 48%; height: 1px; background: linear-gradient(90deg, transparent, rgba(161,174,211,.18), rgba(231,211,164,.17), transparent); transform: rotate(-9deg); }
+    .universe-map::after { top: 54%; transform: rotate(10deg); opacity: .7; }
+    .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .category-card {
+      text-align: center; position: relative; min-height: 214px; padding: 17px 15px 19px; border-radius: 18px;
+      color: var(--ink); border: 1px solid rgba(189, 199, 224, .13);
+      background: radial-gradient(ellipse at 50% 30%, rgba(72,83,126,.25), transparent 68%), linear-gradient(155deg, rgba(35,49,81,.58), rgba(18,29,53,.64));
+      cursor: pointer; overflow: hidden; transition: transform .32s cubic-bezier(.2,.8,.2,1), border-color .28s ease, background .28s ease, box-shadow .28s ease;
+      backdrop-filter: blur(5px);
+    }
+    .category-card::after { content: ""; position: absolute; width: 150px; height: 150px; border-radius: 50%; left: 50%; top: 27px; transform: translateX(-50%); background: radial-gradient(circle, var(--glow, rgba(231,211,164,.2)), transparent 70%); opacity: .55; transition: opacity .35s ease, transform .45s ease; pointer-events:none; }
+    .category-card:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--planet-accent, #e7d3a4) 48%, transparent); box-shadow: 0 14px 38px rgba(3,8,22,.25), 0 0 25px var(--planet-glow, rgba(231,211,164,.08)); }
+    .category-card:active { transform: translateY(-1px) scale(.975); }
+    .category-card:hover::after { opacity: .95; transform: translateX(-50%) scale(1.22); }
+    .category-card:disabled { opacity: .62; cursor: wait; transform: none; }
+    .category-top { display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; height: 126px; }
+    .category-count { position: absolute; top: 3px; right: 2px; color: #7886a5; font: 9px "DM Sans", sans-serif; letter-spacing: .15em; }
+    .planet-preview { position: relative; display: block; width: 94px; height: 94px; border-radius: 50%; background: var(--planet-surface); box-shadow: inset -14px -12px 24px rgba(4,9,25,.45), inset 7px 7px 15px rgba(239,240,255,.17), 0 0 25px var(--planet-glow); transition: transform .55s cubic-bezier(.2,.8,.2,1), filter .4s ease; }
+    .planet-preview::before { content:""; position:absolute; inset:-17px -8px; border:1px solid color-mix(in srgb, var(--planet-accent) 32%, transparent); border-radius:50%; transform:rotate(-24deg) scaleY(.42); }
+    .planet-preview::after { content:""; position:absolute; width:130%; height:28%; left:-15%; top:38%; border-top:2px solid color-mix(in srgb, var(--planet-accent) 42%, transparent); border-radius:50%; transform:rotate(-22deg); filter:blur(1px); }
+    .category-card:hover .planet-preview { transform: translateY(-4px) rotate(5deg) scale(1.06); filter:brightness(1.12); }
+    .planet-preview.sight { --planet-accent:#8bd2ed; --planet-glow:rgba(101,193,231,.25); --planet-surface:radial-gradient(circle at 30% 26%,#e6fbff 0 2%,transparent 6%),radial-gradient(ellipse at 68% 30%,#88d5ea 0%,transparent 34%),radial-gradient(ellipse at 38% 65%,#3e80b2 0%,#1e3d70 68%,#14274a 100%); }
+    .planet-preview.sound { --planet-accent:#c1a8f0; --planet-glow:rgba(174,143,230,.27); --planet-surface:radial-gradient(circle at 30% 25%,#f0eaff 0 2%,transparent 6%),radial-gradient(ellipse at 58% 42%,#b69be7 0%,#665b9d 42%,#292d60 100%); }
+    .planet-preview.scent { --planet-accent:#e7afd2; --planet-glow:rgba(218,147,194,.25); --planet-surface:radial-gradient(circle at 50% 48%,#f7d9e8 0 7%,#d68db9 12%,transparent 27%),radial-gradient(ellipse at 30% 30%,#d99acb 0%,#835d9d 52%,#372c63 100%); }
+    .planet-preview.taste { --planet-accent:#efc47f; --planet-glow:rgba(231,177,103,.25); --planet-surface:radial-gradient(circle at 30% 25%,#fff0cc 0 2%,transparent 7%),radial-gradient(ellipse at 65% 45%,#f1bb76 0%,#b66b50 48%,#593b55 100%); }
+    .planet-preview.touch { --planet-accent:#a9c6ee; --planet-glow:rgba(151,185,229,.25); --planet-surface:radial-gradient(circle at 35% 27%,#f4f5ff 0 5%,transparent 12%),radial-gradient(ellipse at 60% 66%,#9eb8de 0%,#5a6f9d 54%,#28385e 100%); }
+    .planet-preview.moments { --planet-accent:#ead7a3; --planet-glow:rgba(225,196,130,.25); --planet-surface:radial-gradient(circle at 31% 26%,#fff5cf 0 3%,transparent 8%),radial-gradient(ellipse at 62% 60%,#c8a66e 0%,#73618e 46%,#292e58 100%); }
+    .category-title { margin: 9px 0 5px; font-size: 15px; font-weight: 500; letter-spacing: .1em; position: relative; z-index: 1; }
+    .category-caption { margin: 0; color: #929db5; font-size: 10px; letter-spacing: .03em; line-height:1.7; position: relative; z-index: 1; }
+    .choose-note { min-height: 25px; text-align: center; color: #9da8bf; font-size: 11px; margin-top: 18px; letter-spacing: .05em; }
+    .choose-note strong { color: var(--gold); font-weight: 500; }
+    .explore-action-wrap { display: flex; justify-content: center; margin-top: 8px; }
+    .explore-action { min-width: 250px; padding: 12px 22px; font-size: 12px; }
+
+    /* 沉浸式星域：進入後以全螢幕場景呈現，每個感官星域有獨立色彩與環境元素。 */
+    .realm-screen { --realm-accent:#e7d3a4; --realm-glow:rgba(231,211,164,.18); --realm-bg:#111a31; position:fixed; inset:0; z-index:70; display:flex; align-items:stretch; justify-content:center; overflow-x:hidden; overflow-y:auto; padding:0; background:radial-gradient(ellipse at 50% 43%,var(--realm-glow),transparent 54%),linear-gradient(160deg,#111a31,#0b1225 78%); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .65s ease, visibility .65s ease; }
+    .realm-screen.active { opacity:1; visibility:visible; pointer-events:auto; }
+    .realm-screen::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.5; background:radial-gradient(ellipse at 18% 24%,var(--realm-glow),transparent 35%),radial-gradient(ellipse at 84% 76%,rgba(140,151,207,.08),transparent 32%); }
+    .realm-screen[data-category="看見"] { --realm-accent:#92d9ed; --realm-glow:rgba(83,181,223,.2); --realm-bg:#0d2038; }
+    .realm-screen[data-category="聽見"] { --realm-accent:#c4b1f1; --realm-glow:rgba(156,122,217,.21); --realm-bg:#1a173b; }
+    .realm-screen[data-category="聞到"] { --realm-accent:#eab9d8; --realm-glow:rgba(215,137,188,.19); --realm-bg:#261a39; }
+    .realm-screen[data-category="嚐到"] { --realm-accent:#f0c98d; --realm-glow:rgba(221,157,99,.2); --realm-bg:#2c1c2d; }
+    .realm-screen[data-category="摸到"] { --realm-accent:#b9ccef; --realm-glow:rgba(126,161,218,.2); --realm-bg:#14233b; }
+    .realm-screen[data-category="幸福時刻"] { --realm-accent:#efdfad; --realm-glow:rgba(225,190,115,.19); --realm-bg:#211c36; }
+    .realm-screen .realm-backdrop { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 44%,var(--realm-glow),transparent 48%),linear-gradient(160deg,var(--realm-bg),#0a1122 88%); transition:background 1s ease; }
+    .realm-flash { position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; background:radial-gradient(ellipse at 50% 42%,rgba(255,247,222,.33),var(--realm-glow) 34%,transparent 75%),rgba(235,239,255,.08); mix-blend-mode:screen; }
+    .realm-flash.active { animation:skyWideFlash 1.45s cubic-bezier(.34,.08,.28,1) both; }
+    .realm-shell { position:relative; z-index:4; display:flex; flex-direction:column; width:min(1180px,100%); min-height:100vh; min-height:100dvh; padding:26px 34px 28px; }
+    .realm-star-field { z-index:1; opacity:.78; }
+    .realm-header { display:flex; align-items:center; justify-content:space-between; gap:18px; border-bottom:1px solid rgba(220,226,245,.13); padding:0 0 17px; }
+    .realm-back { border:1px solid rgba(220,226,245,.22); color:#d0d7e8; border-radius:999px; padding:9px 15px; background:rgba(24,34,59,.45); font-size:11px; letter-spacing:.08em; cursor:pointer; transition:.25s ease; }
+    .realm-back:hover { color:var(--realm-accent); border-color:color-mix(in srgb,var(--realm-accent) 55%,transparent); background:rgba(255,255,255,.06); }
+    .realm-brand { color:#aab5cc; font:10px "DM Sans",sans-serif; letter-spacing:.2em; text-align:right; }
+    .realm-main { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:0; text-align:center; padding:14px 0 4px; }
+    .realm-heading-copy { position:relative; z-index:5; transition:opacity .8s ease,transform .8s ease; }
+    .realm-screen.revealing .realm-heading-copy { opacity:.28; transform:translateY(-8px); }
+    .realm-screen.revealing .realm-world { filter:brightness(.5) saturate(.72); }
+    .realm-screen.revealing .realm-world-halo { opacity:.34; }
+    .realm-screen.revealing .realm-orbit { opacity:.2; }
+    .realm-kicker { color:var(--realm-accent); font:10px "DM Sans",sans-serif; letter-spacing:.28em; text-transform:uppercase; }
+    .realm-title { margin:10px 0 7px; color:#f4f0e8; font:400 clamp(27px,4vw,42px)/1.45 var(--serif); letter-spacing:.14em; }
+    .realm-description { margin:0; color:#b2bdd2; font-size:12px; line-height:1.9; letter-spacing:.06em; }
+    .realm-world-stage { position:relative; display:grid; place-items:center; width:min(610px,90vw); height:clamp(300px,45vh,430px); margin:2px auto 0; isolation:isolate; }
+    .realm-orbit { position:absolute; width:76%; height:34%; border:1px solid color-mix(in srgb,var(--realm-accent) 25%,transparent); border-radius:50%; transform:rotate(-17deg); box-shadow:0 0 16px var(--realm-glow); }
+    .realm-orbit.orbit-b { width:90%; height:48%; transform:rotate(22deg); opacity:.6; }
+    .realm-orbit.orbit-c { width:60%; height:25%; transform:rotate(63deg); opacity:.46; }
+    .realm-world-halo { position:absolute; width:clamp(220px,34vw,340px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,var(--realm-glow),transparent 68%); filter:blur(10px); opacity:.8; animation:realmHaloFloat 8s ease-in-out infinite; }
+    .realm-world { position:relative; width:clamp(170px,25vw,248px); aspect-ratio:1; border-radius:50%; overflow:hidden; background:radial-gradient(circle at 30% 24%,color-mix(in srgb,var(--realm-accent) 80%,white) 0%,transparent 7%),radial-gradient(ellipse at 32% 30%,color-mix(in srgb,var(--realm-accent) 70%,#7187bd) 0%,transparent 34%),radial-gradient(ellipse at 68% 72%,#242f59 0%,transparent 60%),linear-gradient(145deg,color-mix(in srgb,var(--realm-accent) 32%,#39436b),#202b4e 70%); box-shadow:inset -30px -20px 48px rgba(3,8,24,.54),inset 12px 10px 28px rgba(239,240,255,.16),0 0 60px var(--realm-glow),0 0 115px color-mix(in srgb,var(--realm-glow) 65%,transparent); animation:realmWorldFloat 8s ease-in-out infinite; transition:filter .5s ease; }
+    .realm-world::before { content:""; position:absolute; inset:13% 8% 49% 12%; border-radius:50%; background:linear-gradient(145deg,rgba(255,255,255,.21),transparent); filter:blur(8px); transform:rotate(-24deg); }
+    .realm-world::after { content:""; position:absolute; left:-15%; top:47%; width:130%; height:28%; border-top:8px solid color-mix(in srgb,var(--realm-accent) 20%,transparent); border-radius:50%; transform:rotate(-23deg); filter:blur(4px); }
+    .realm-world-detail { position:absolute; inset:0; pointer-events:none; }
+    .realm-deco { position:absolute; display:none; pointer-events:none; }
+    .realm-screen[data-category="看見"] .deco-sight { display:block; inset:12% -20%; background:linear-gradient(160deg,transparent 20%,rgba(117,211,237,.2) 42%,rgba(174,226,238,.06) 52%,transparent 67%); filter:blur(9px); transform:rotate(-22deg); }
+    .realm-screen[data-category="聽見"] .deco-sound { display:block; inset:18%; border:1px solid rgba(213,190,255,.3); border-radius:50%; box-shadow:0 0 0 13px rgba(213,190,255,.055),0 0 0 27px rgba(213,190,255,.045),0 0 0 44px rgba(213,190,255,.03); }
+    .realm-screen[data-category="聞到"] .deco-scent { display:block; width:20%; height:34%; left:40%; top:33%; border-radius:90% 10% 90% 10%; background:linear-gradient(145deg,rgba(255,228,242,.7),rgba(206,133,193,.08)); box-shadow:0 0 22px rgba(232,172,218,.24); transform:rotate(28deg); }
+    .realm-screen[data-category="聞到"] .deco-scent::before,.realm-screen[data-category="聞到"] .deco-scent::after { content:""; position:absolute; width:100%; height:100%; border-radius:90% 10% 90% 10%; background:inherit; transform:rotate(72deg); }
+    .realm-screen[data-category="聞到"] .deco-scent::after { transform:rotate(144deg); }
+    .realm-screen[data-category="嚐到"] .deco-taste { display:block; width:26%; height:34%; left:36%; top:32%; background:linear-gradient(145deg,rgba(255,238,194,.72),rgba(212,141,103,.16)); clip-path:polygon(50% 0,100% 35%,77% 100%,22% 88%,0 32%); filter:drop-shadow(0 0 16px rgba(241,196,131,.4)); }
+    .realm-screen[data-category="摸到"] .deco-touch { display:block; inset:22%; border-radius:44% 56% 53% 47%; background:radial-gradient(circle at 30% 30%,rgba(240,245,255,.25),transparent 40%),radial-gradient(circle at 68% 65%,rgba(183,205,239,.18),transparent 55%); filter:blur(5px); }
+    .realm-screen[data-category="幸福時刻"] .deco-moments { display:block; inset:0; background:radial-gradient(circle at 28% 33%,#fff0be 0 1.5%,transparent 2.5%),radial-gradient(circle at 67% 28%,#f2dfad 0 1.3%,transparent 2.3%),radial-gradient(circle at 73% 66%,#fff0be 0 1.6%,transparent 2.5%),radial-gradient(circle at 35% 72%,#e7d3a4 0 1.2%,transparent 2.3%); }
+    .realm-meteor-layer { position:absolute; inset:0; z-index:8; overflow:hidden; pointer-events:none; }
+    .realm-meteor { position:absolute; top:10%; right:8%; width:148px; height:2px; border-radius:50%; opacity:0; transform:rotate(-35deg) scaleX(.65); transform-origin:right center; background:linear-gradient(90deg,#fff8e4 0%,color-mix(in srgb,var(--realm-accent) 75%,white) 19%,color-mix(in srgb,var(--realm-accent) 35%,transparent) 63%,transparent 100%); box-shadow:0 0 8px color-mix(in srgb,var(--realm-accent) 65%,white),0 0 20px var(--realm-glow); }
+    .realm-meteor::after { content:""; position:absolute; left:-3px; top:50%; width:5px; height:5px; border-radius:50%; transform:translateY(-50%); background:#fff8e4; box-shadow:0 0 9px 3px color-mix(in srgb,var(--realm-accent) 62%,white); }
+    .realm-world-stage.meteor-active .realm-meteor { animation:realmMeteorPass 1.45s cubic-bezier(.38,.04,.26,1) both; }
+    .realm-world-stage.meteor-active .realm-world { animation:realmWorldGlimmer 1.45s ease-out both; }
+    .realm-world-stage.meteor-active .realm-world-halo { animation:haloPulse 1.45s ease-out both; }
+    @keyframes realmMeteorPass { 0%{opacity:0;transform:translate3d(0,0,0) rotate(-35deg) scaleX(.62)} 14%{opacity:.94} 68%{opacity:.8} 100%{opacity:0;transform:translate3d(-205px,104px,0) rotate(-35deg) scaleX(1)} }
+    @keyframes realmWorldGlimmer { 0%,100%{filter:brightness(1) saturate(1)} 48%{filter:brightness(1.3) saturate(1.18)} }
+    @keyframes realmWorldFloat { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-10px) rotate(2deg)} }
+    @keyframes realmHaloFloat { 0%,100%{transform:scale(.96);opacity:.65} 50%{transform:scale(1.07);opacity:.9} }
+    .realm-memory { position:absolute; z-index:10; left:50%; top:55%; width:min(710px,88vw); transform:translate(-50%,-50%); text-align:center; opacity:0; pointer-events:none; filter:blur(7px); }
+    .realm-memory.show { animation:realmMemoryJourney 9s ease-in-out both; }
+    .realm-memory-category { color:var(--realm-accent); font:10px "DM Sans",sans-serif; letter-spacing:.23em; text-shadow:0 0 20px var(--realm-glow); }
+    .realm-memory-text { margin:18px 0 13px; color:#faf6ec; font:400 clamp(21px,3.5vw,31px)/1.9 var(--serif); letter-spacing:.06em; text-shadow:0 0 18px var(--realm-glow),0 0 44px rgba(206,211,241,.22); overflow-wrap:anywhere; }
+    .realm-memory-foot { color:#b5bfd2; font-size:10px; letter-spacing:.12em; }
+    @keyframes realmMemoryJourney { 0%{opacity:0;transform:translate(-50%,-44%) scale(.985);filter:blur(8px)} 15%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)} 70%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)} 100%{opacity:0;transform:translate(-50%,-56%) scale(1.012);filter:blur(4px)} }
+    .realm-controls { position:relative; z-index:12; display:flex; flex-direction:column; align-items:center; gap:12px; padding-bottom:5px; }
+    .realm-prompt { color:#929fba; font-size:11px; letter-spacing:.08em; transition:opacity .5s ease; }
+    .realm-screen.revealing .realm-prompt { opacity:0; }
+    .realm-after-actions { display:flex; gap:10px; opacity:0; transform:translateY(7px); pointer-events:none; transition:opacity .7s ease,transform .7s ease; }
+    .realm-after-actions.show { opacity:1; transform:translateY(0); pointer-events:auto; }
+    .realm-after-actions .soft-button { background:rgba(25,35,61,.68); }
+    .realm-screen[data-category="看見"] .realm-world { background:radial-gradient(ellipse at 29% 25%,#e7fbff 0 2%,transparent 8%),radial-gradient(ellipse at 60% 36%,#8bd7eb 0%,#3f86b3 35%,transparent 66%),linear-gradient(145deg,#6bb5ce,#243c70 72%); }
+    .realm-screen[data-category="聽見"] .realm-world { background:radial-gradient(circle at 30% 23%,#eee5ff 0 2%,transparent 8%),radial-gradient(ellipse at 58% 42%,#b9a1e8 0%,#645a9d 48%,#292c61 100%); }
+    .realm-screen[data-category="聞到"] .realm-world { background:radial-gradient(circle at 48% 42%,#f6d9e8 0 4%,transparent 12%),radial-gradient(ellipse at 60% 65%,#c985bd 0%,#75558e 47%,#342b60 100%); }
+    .realm-screen[data-category="嚐到"] .realm-world { background:radial-gradient(circle at 28% 24%,#fff1c8 0 3%,transparent 8%),radial-gradient(ellipse at 65% 63%,#efb678 0%,#a76760 45%,#483458 100%); }
+    .realm-screen[data-category="摸到"] .realm-world { border-radius:46% 54% 59% 41% / 52% 43% 57% 48%; background:radial-gradient(circle at 30% 25%,#f5f4ff 0 3%,transparent 10%),radial-gradient(ellipse at 60% 68%,#9cb8dc 0%,#627ca9 53%,#2c3b66 100%); }
+    .realm-screen[data-category="幸福時刻"] .realm-world { background:radial-gradient(circle at 31% 25%,#fff4ca 0 3%,transparent 9%),radial-gradient(ellipse at 62% 64%,#c4a36e 0%,#71618c 45%,#292e58 100%); }
+    .about-section { border-top: 1px solid rgba(206, 213, 233, .1); padding: 43px 0 54px; }
+    .about-inner { max-width: 680px; margin: 0 auto; text-align: center; }
+    .about-inner p { color: #a4aec4; font-size: 12px; line-height: 2.2; letter-spacing: .04em; margin: 10px 0 0; }
+    .small-orbit { color: var(--gold-soft); font-size: 15px; letter-spacing: .35em; margin-bottom: 4px; }
+    footer { padding: 20px 0 27px; border-top: 1px solid rgba(206, 213, 233, .09); color: #6f7b96; text-align: center; font: 9px "DM Sans", var(--sans); letter-spacing: .16em; }
+    .toast { position: fixed; z-index: 20; left: 50%; bottom: 24px; transform: translate(-50%, 15px); padding: 10px 16px; border: 1px solid rgba(231, 211, 164, .35); border-radius: 999px; background: rgba(24, 35, 61, .95); color: #e9dfc8; font-size: 11px; letter-spacing: .05em; opacity: 0; pointer-events: none; transition: .25s ease; white-space: nowrap; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* 桌機游標改為細緻的香檳金星芒，移動時留下極淡星塵；觸控裝置沿用原生操作。 */
+    .star-cursor, .cursor-dust { display: none; }
+    @media (hover: hover) and (pointer: fine) {
+      body, body * { cursor: none !important; }
+      .star-cursor {
+        display: grid; place-items: center; position: fixed; left: 0; top: 0;
+        width: 24px; height: 24px; z-index: 9999; pointer-events: none;
+        opacity: 0; transform: translate3d(-100px,-100px,0);
+        transition: opacity .18s ease; will-change: transform; mix-blend-mode: screen;
+      }
+      .star-cursor.visible { opacity: 1; }
+      .star-cursor-glyph {
+        display: block; color: #ead9ad; font-size: 17px; line-height: 1;
+        text-shadow: 0 0 5px rgba(242, 222, 174, .72), 0 0 13px rgba(195, 190, 226, .4);
+        transition: transform .2s ease, text-shadow .2s ease;
+      }
+      .star-cursor.hovering .star-cursor-glyph {
+        transform: scale(1.25) rotate(12deg);
+        text-shadow: 0 0 7px rgba(255, 236, 190, .9), 0 0 18px rgba(213, 199, 159, .62);
+      }
+      .star-cursor.clicking .star-cursor-glyph { animation: cursorStarTap .42s ease-out; }
+      .cursor-dust {
+        display: block; position: fixed; left: 0; top: 0; z-index: 9998;
+        pointer-events: none; color: rgba(231, 211, 164, .88); font-size: 10px;
+        line-height: 1; text-shadow: 0 0 8px rgba(231, 211, 164, .65);
+        animation: cursorDustFade .68s ease-out forwards; will-change: transform, opacity;
+      }
+      @keyframes cursorStarTap {
+        0% { transform: scale(1); }
+        42% { transform: scale(1.55) rotate(38deg); }
+        100% { transform: scale(1); }
+      }
+      @keyframes cursorDustFade {
+        0% { opacity: .82; transform: translate(-50%, -50%) scale(.75) rotate(0); }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--drift-x)), calc(-50% + var(--drift-y))) scale(.12) rotate(65deg); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cursor-dust { animation-duration: .01ms !important; }
+      .star-cursor-glyph { transition-duration: .01ms !important; }
+    }
+
+    @media (max-width: 700px) {
+      .container { width: min(100% - 34px, 560px); }
+      header { padding: 19px 0 15px; }
+      .brand-name { font-size: 17px; }
+      nav { gap: 15px; }
+      nav a { font-size: 10px; }
+      .hero { padding: 53px 0 28px; }
+      .hero-sub { font-size: 12px; padding: 0 8px; }
+      .planet-stage { height: 290px; margin-top: 10px; }
+      .planet { width: 158px; height: 158px; }
+      .planet-halo { width: 220px; height: 220px; }
+      .orbit.one { width: 310px; height: 120px; }
+      .orbit.two { width: 360px; height: 160px; }
+      .orbit.three { width: 245px; height: 100px; }
+      .satellite { right: calc(50% - 155px); top: 42px; }
+      .satellite.small { right: calc(50% - 130px); bottom: 59px; }
+      .cross-star.a { left: calc(50% - 155px); top: 44px; }
+      .cross-star.b { right: calc(50% - 165px); bottom: 50px; }
+      .meteor { top: 13%; right: 3%; width: 100px; }
+      @keyframes meteorPass {
+        0% { opacity: 0; transform: translate3d(0,0,0) rotate(-35deg) scaleX(.62); }
+        14% { opacity: .92; }
+        68% { opacity: .82; }
+        100% { opacity: 0; transform: translate3d(-88px,52px,0) rotate(-35deg) scaleX(1); }
+      }
+      .main-action { min-width: 218px; padding: 13px 21px; }
+      .joy-card { padding: 0 12px; }
+      .joy-card.show { max-height: 500px; padding: 22px 12px 16px; }
+      .section { padding: 53px 0 58px; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .category-card { min-height: 190px; padding: 13px 10px 16px; }
+      .category-top { height: 112px; }
+      .planet-preview { width: 78px; height: 78px; }
+      .category-title { font-size: 13px; margin-top: 8px; }
+      .category-caption { font-size: 9px; }
+      .realm-shell { padding:18px 17px 22px; }
+      .realm-header { padding-bottom:13px; }
+      .realm-world-stage { height:clamp(270px,42vh,360px); width:96vw; }
+      .realm-memory { top:56%; width:92vw; }
+      .realm-memory-text { font-size:clamp(19px,5vw,25px); line-height:1.85; }
+    }
+    @media (max-width: 390px) {
+      nav { gap: 10px; }
+      nav a { letter-spacing: 0; }
+      .brand-mark { width: 31px; height: 31px; }
+      .brand-name { font-size: 15px; }
+      .brand-en { font-size: 8px; }
+      .hero { padding-top: 42px; }
+      .planet-stage { height: 260px; }
+      .category-card { min-height: 178px; }
+      .category-top { height: 102px; }
+      .planet-preview { width: 70px; height: 70px; }
+      .realm-brand { font-size:8px; }
+      .realm-title { font-size:25px; }
+      .realm-description { max-width:310px; }
+      .realm-after-actions { flex-wrap:wrap; justify-content:center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="sky-flash" id="skyFlash" aria-hidden="true"></div>
+    <div class="star-field" id="starField" aria-hidden="true"></div>
+    <div class="container">
+      <header>
+        <a class="brand" href="#top" aria-label="微光星球首頁">
+          <span class="brand-mark">✧</span>
+          <span>
+            <span class="brand-name">微光星球</span>
+            <span class="brand-en">LITTLE LIGHT PLANET</span>
+          </span>
+        </a>
+        <nav aria-label="主要導覽">
+          <a href="#explore">探索星域</a>
+          <a href="#about">關於微光</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="heroTitle">
+          <div class="eyebrow">A UNIVERSE OF LITTLE JOYS</div>
+          <h1 id="heroTitle">今天，來遇見一點微光吧。</h1>
+          <p class="hero-sub">在平凡的日子裡，總有一些值得收藏的小小幸福。<br>讓一份來自別人的分享，照亮今天的你。</p>
+
+          <div class="planet-stage" id="planetStage" aria-hidden="true">
+            <div class="orbit one"></div><div class="orbit two"></div><div class="orbit three"></div>
+            <div class="planet-halo"></div>
+            <div class="planet"><div class="planet-core"></div></div>
+            <div class="meteor-layer"><span class="meteor" id="meteor"></span></div>
+            <span class="satellite"></span><span class="satellite small"></span>
+            <span class="cross-star a">✧</span><span class="cross-star b">✦</span>
+          </div>
+
+          <button class="main-action" id="meetBtn" type="button">
+            <span class="action-star">✦</span><span id="actionLabel">靠近一顆微光</span><span class="action-star">✦</span>
+          </button>
+          <div class="hero-hint" id="heroHint">此刻的你，會遇見哪一份小小幸福？</div>
+        </section>
+
+        <section class="reveal-wrap" aria-live="polite" aria-atomic="true">
+          <article class="joy-card" id="joyCard" aria-label="遇見的幸福">
+            <div class="card-top">
+              <span class="card-kicker">A LITTLE MOMENT OF JOY</span>
+              <span class="card-category" id="cardCategory">幸福時刻</span>
+            </div>
+            <div class="card-content" id="cardContent"></div>
+            <div class="card-foot"><span>✧</span> 這份微光，來自某位同學的生活 <span>✧</span></div>
+          </article>
+          <div class="reveal-actions" id="revealActions">
+            <button class="soft-button" id="againBtn" type="button">再遇見一點幸福　↗</button>
+            <button class="soft-button" id="allBtn" type="button">回到全部星域</button>
+          </div>
+        </section>
+
+        <section class="section" id="explore" aria-labelledby="exploreTitle">
+          <div class="section-head">
+            <div class="section-kicker">EXPLORE THE UNIVERSE</div>
+            <h2 id="exploreTitle">選一顆星球，走進它的幸福星域</h2>
+            <p class="section-description">每一顆星球，都收藏著一種感受世界的方式。靠近它，看看會遇見什麼。</p>
+          </div>
+          <div class="universe-map">
+            <div class="category-grid" id="categoryGrid">
+              <button class="category-card" type="button" data-category="看見" aria-pressed="false">
+                <div class="category-top"><span class="category-count">01 · SIGHT</span><span class="planet-preview sight"></span></div>
+                <div class="category-title">視覺星域</div><p class="category-caption">那些讓目光停留的美好風景</p>
+              </button>
+              <button class="category-card" type="button" data-category="聽見" aria-pressed="false">
+                <div class="category-top"><span class="category-count">02 · SOUND</span><span class="planet-preview sound"></span></div>
+                <div class="category-title">聽覺星域</div><p class="category-caption">那些讓心情產生共鳴的聲音</p>
+              </button>
+              <button class="category-card" type="button" data-category="聞到" aria-pressed="false">
+                <div class="category-top"><span class="category-count">03 · SCENT</span><span class="planet-preview scent"></span></div>
+                <div class="category-title">嗅覺星域</div><p class="category-caption">熟悉、安心，或令人想念的氣味</p>
+              </button>
+              <button class="category-card" type="button" data-category="嚐到" aria-pressed="false">
+                <div class="category-top"><span class="category-count">04 · TASTE</span><span class="planet-preview taste"></span></div>
+                <div class="category-title">味覺星域</div><p class="category-caption">每一口都值得期待的好滋味</p>
+              </button>
+              <button class="category-card" type="button" data-category="摸到" aria-pressed="false">
+                <div class="category-top"><span class="category-count">05 · TOUCH</span><span class="planet-preview touch"></span></div>
+                <div class="category-title">觸覺星域</div><p class="category-caption">柔軟、溫暖，真實存在的觸感</p>
+              </button>
+              <button class="category-card" type="button" data-category="幸福時刻" aria-pressed="false">
+                <div class="category-top"><span class="category-count">06 · MOMENTS</span><span class="planet-preview moments"></span></div>
+                <div class="category-title">幸福時刻星域</div><p class="category-caption">那些想好好收藏的日常片段</p>
+              </button>
+            </div>
+          </div>
+          <div class="choose-note" id="chooseNote">也可以留在星球中央，遇見來自所有星域的一份幸福。</div>
+          <div class="explore-action-wrap">
+            <button class="main-action explore-action" id="meetSelectedBtn" type="button"><span class="action-star">✦</span><span id="selectedActionLabel">在全部星域遇見幸福</span><span class="action-star">✦</span></button>
+          </div>
+        </section>
+
+        <section class="about-section" id="about">
+          <div class="about-inner">
+            <div class="small-orbit">✧　·　✦　·　✧</div>
+            <div class="section-kicker">ABOUT LITTLE LIGHT</div>
+            <h2>原來，幸福一直都在生活裡。</h2>
+            <p>這裡收藏著同學們分享的小小幸福。也許是一首喜歡的歌、一頓熱騰騰的晚餐，<br>或是放學後的天空、曬過太陽的棉被，還有一隻跑向自己的毛小孩。<br>每一份微光都很日常，卻可能剛好照亮某個人的今天。</p>
+          </div>
+        </section>
+      </main>
+      <footer>MADE OF LITTLE MOMENTS · NEW TAIPEI CITY</footer>
+    </div>
+  </div>
+
+  <section class="realm-screen" id="realmScreen" aria-hidden="true" aria-label="沉浸式幸福星域">
+    <div class="realm-backdrop" aria-hidden="true"></div>
+    <div class="realm-flash" id="realmFlash" aria-hidden="true"></div>
+    <div class="star-field realm-star-field" id="realmStarField" aria-hidden="true"></div>
+    <div class="realm-shell">
+      <header class="realm-header">
+        <button class="realm-back" id="realmBackBtn" type="button">← 返回星域地圖</button>
+        <div class="realm-brand">LITTLE LIGHT PLANET <span aria-hidden="true">✦</span></div>
+      </header>
+      <main class="realm-main">
+        <div class="realm-heading-copy">
+          <div class="realm-kicker" id="realmKicker">ENTER THE REALM</div>
+          <h2 class="realm-title" id="realmTitle">視覺星域</h2>
+          <p class="realm-description" id="realmDescription">那些讓目光停留的美好風景。</p>
+        </div>
+        <div class="realm-world-stage" id="realmStage" aria-hidden="true">
+          <div class="realm-orbit orbit-a"></div><div class="realm-orbit orbit-b"></div><div class="realm-orbit orbit-c"></div>
+          <div class="realm-world-halo"></div>
+          <div class="realm-world">
+            <div class="realm-world-detail">
+              <span class="realm-deco deco-sight"></span>
+              <span class="realm-deco deco-sound"></span>
+              <span class="realm-deco deco-scent"></span>
+              <span class="realm-deco deco-taste"></span>
+              <span class="realm-deco deco-touch"></span>
+              <span class="realm-deco deco-moments"></span>
+            </div>
+          </div>
+          <div class="realm-meteor-layer"><span class="realm-meteor" id="realmMeteor"></span></div>
+          <span class="cross-star" style="top:15%;left:16%">✧</span>
+          <span class="cross-star" style="bottom:16%;right:15%;font-size:13px">✦</span>
+        </div>
+        <article class="realm-memory" id="realmMemory" aria-live="polite" aria-atomic="true">
+          <div class="realm-memory-category" id="realmMemoryCategory">A LITTLE MOMENT OF JOY</div>
+          <p class="realm-memory-text" id="realmMemoryText"></p>
+          <div class="realm-memory-foot">✧　這份微光，來自某位同學的生活　✧</div>
+        </article>
+      </main>
+      <div class="realm-controls">
+        <button class="main-action" id="realmMeetBtn" type="button"><span class="action-star">✦</span><span id="realmActionLabel">遇見一點幸福</span><span class="action-star">✦</span></button>
+        <div class="realm-prompt" id="realmPrompt">讓一顆微光，慢慢靠近你。</div>
+        <div class="realm-after-actions" id="realmAfterActions">
+          <button class="soft-button" id="realmAgainBtn" type="button">再遇見一點幸福　↗</button>
+          <button class="soft-button" id="realmMapBtn" type="button">返回星域地圖</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="star-cursor" id="starCursor" aria-hidden="true"><span class="star-cursor-glyph">✦</span></div>
+
+  <script src="./config.js"></script>
+  <script>
+    // 幸福資料獨立管理：先讀取 happiness.json，再合併 Google 試算表中已核准公開的新增回答。
+    // 連線網址獨立放在 config.js；幸福內容則獨立放在 happiness.json。
+    const GOOGLE_SHEETS_API_URL = window.LITTLE_LIGHT_CONFIG?.GOOGLE_SHEETS_API_URL || "";
+    const LOCAL_HAPPINESS_URL = "./happiness.json";
+    let happiness = {};
+
+    const categoryMeta = {
+      "幸福時刻": { label: "幸福時刻", title: "幸福時刻星域", short: "MOMENTS", description: "那些想好好收藏的日常片段。", intro: "有些平凡的瞬間，會在心裡留下很久的光。", kicker: "THE MEMORY CONSTELLATION" },
+      "看見": { label: "看見的幸福", title: "視覺星域", short: "SIGHT", description: "那些讓目光停留的美好風景。", intro: "有些畫面，只要看見，就足以讓心裡亮起來。", kicker: "THE VISUAL NEBULA" },
+      "聽見": { label: "聽見的幸福", title: "聽覺星域", short: "SOUND", description: "那些讓心情產生共鳴的聲音。", intro: "有些聲音，會在某個瞬間輕輕接住我們。", kicker: "THE SOUND GALAXY" },
+      "聞到": { label: "聞到的幸福", title: "嗅覺星域", short: "SCENT", description: "熟悉、安心，或令人想念的氣味。", intro: "有些氣味，會帶我們回到熟悉而安心的地方。", kicker: "THE SCENT GARDEN" },
+      "嚐到": { label: "嚐到的幸福", title: "味覺星域", short: "TASTE", description: "每一口都值得期待的好滋味。", intro: "有些滋味，能讓平凡的一天變得特別。", kicker: "THE TASTE UNIVERSE" },
+      "摸到": { label: "摸到的幸福", title: "觸覺星域", short: "TOUCH", description: "柔軟、溫暖，真實存在的觸感。", intro: "有些觸感，不需要言語，就能帶來安心。", kicker: "THE SOFT CLOUD PLANET" }
+    };
+
+    let allEntries = [];
+    let dataReady = false;
+    let activeCategory = "全部微光";
+    let lastByCategory = {};
+    let currentEntry = null;
+    let isAnimating = false;
+
+    const $ = (id) => document.getElementById(id);
+    const stage = $("planetStage");
+    const meetBtn = $("meetBtn");
+    const meetSelectedBtn = $("meetSelectedBtn");
+    const card = $("joyCard");
+    const actions = $("revealActions");
+    const skyFlash = $("skyFlash");
+    const realmScreen = $("realmScreen");
+    const realmStage = $("realmStage");
+    const realmFlash = $("realmFlash");
+    const realmMemory = $("realmMemory");
+    const realmMeetBtn = $("realmMeetBtn");
+    const realmAfterActions = $("realmAfterActions");
+    let isRealmOpen = false;
+    let lastRealmTrigger = null;
+
+    // 資料載入完成前先暫停互動，避免學生點擊時資料尚未就緒。
+    meetBtn.disabled = true;
+    meetSelectedBtn.disabled = true;
+    document.querySelectorAll(".category-card").forEach(button => { button.disabled = true; });
+    $("actionLabel").textContent = "正在整理幸福資料…";
+    $("selectedActionLabel").textContent = "正在整理幸福資料…";
+
+    // Decorative stars are generated locally; no external image assets are required.
+    const starField = $("starField");
+    for (let i = 0; i < 95; i++) {
+      const star = document.createElement("span");
+      star.className = `star-dot${i % 11 === 0 ? " large" : ""}`;
+      star.style.left = `${(i * 37.71 + (i % 7) * 11) % 100}%`;
+      star.style.top = `${(i * 61.37 + (i % 9) * 7) % 100}%`;
+      star.style.setProperty("--duration", `${3 + (i % 5)}s`);
+      star.style.setProperty("--delay", `${-(i % 8) * .55}s`);
+      star.style.setProperty("--opacity", `${.22 + (i % 6) * .11}`);
+      starField.appendChild(star);
+      const realmStar = star.cloneNode(false);
+      realmStar.style.left = `${(i * 43.19 + (i % 5) * 13) % 100}%`;
+      realmStar.style.top = `${(i * 53.77 + (i % 8) * 9) % 100}%`;
+      $("realmStarField").appendChild(realmStar);
+    }
+
+    function normalizeHappinessData(source) {
+      const normalized = {};
+      Object.keys(categoryMeta).forEach(category => {
+        const values = Array.isArray(source && source[category]) ? source[category] : [];
+        normalized[category] = values
+          .map(value => String(value ?? "").replace(/\s+/g, " ").trim())
+          .filter(Boolean);
+      });
+      return normalized;
+    }
+
+    function mergeHappinessData(base, additions) {
+      const merged = {};
+      Object.keys(categoryMeta).forEach(category => {
+        const combined = [
+          ...(Array.isArray(base && base[category]) ? base[category] : []),
+          ...(Array.isArray(additions && additions[category]) ? additions[category] : [])
+        ];
+        const seen = new Set();
+        merged[category] = combined.map(value => String(value ?? "").replace(/\s+/g, " ").trim())
+          .filter(value => {
+            if (!value) return false;
+            const key = value.toLocaleLowerCase().replace(/[\s，。！？、,.!?；;：:“”‘’「」『』]/g, "");
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          });
+      });
+      return merged;
+    }
+
+    // Apps Script 使用 JSONP，避免 Google Apps Script 跨網域 fetch 的 CORS 限制。
+    function fetchGoogleSheetJsonp(endpoint) {
+      return new Promise((resolve, reject) => {
+        const callbackName = `__littleLightCallback_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+        const script = document.createElement("script");
+        let finished = false;
+        const cleanup = () => {
+          if (finished) return;
+          finished = true;
+          window.clearTimeout(timeoutId);
+          delete window[callbackName];
+          script.remove();
+        };
+        const timeoutId = window.setTimeout(() => {
+          cleanup();
+          reject(new Error("Google 試算表連線逾時"));
+        }, 12000);
+
+        window[callbackName] = payload => {
+          cleanup();
+          if (!payload || payload.ok !== true) {
+            reject(new Error(payload && payload.message ? payload.message : "Google 試算表回傳資料格式不正確"));
+            return;
+          }
+          resolve(payload.data || {});
+        };
+
+        script.async = true;
+        script.onerror = () => {
+          cleanup();
+          reject(new Error("無法讀取 Google 試算表公開資料"));
+        };
+        const separator = endpoint.includes("?") ? "&" : "?";
+        script.src = `${endpoint}${separator}callback=${encodeURIComponent(callbackName)}&v=${Date.now()}`;
+        document.head.appendChild(script);
+      });
+    }
+
+    function rebuildAllEntries() {
+      allEntries = Object.entries(happiness).flatMap(([category, entries]) =>
+        entries.map((text, index) => ({ category, text, id: `${category}-${index}` }))
+      );
+    }
+
+    async function loadHappinessData() {
+      try {
+        const response = await fetch(LOCAL_HAPPINESS_URL, { cache: "no-store" });
+        if (!response.ok) throw new Error(`happiness.json 載入失敗：${response.status}`);
+        happiness = normalizeHappinessData(await response.json());
+      } catch (error) {
+        console.warn("本機幸福資料載入失敗：", error);
+        happiness = normalizeHappinessData({});
+      }
+
+      rebuildAllEntries();
+      if (allEntries.length) {
+        dataReady = true;
+        setBusy(false);
+        $("heroHint").textContent = "此刻的你，會遇見哪一份小小幸福？";
+      }
+
+      // 不讓 Google 連線延遲首頁互動：先顯示 JSON 備援資料，再於背景同步核准的新回答。
+      if (GOOGLE_SHEETS_API_URL && GOOGLE_SHEETS_API_URL.startsWith("https://")) {
+        try {
+          const sheetData = normalizeHappinessData(await fetchGoogleSheetJsonp(GOOGLE_SHEETS_API_URL));
+          happiness = mergeHappinessData(happiness, sheetData);
+          rebuildAllEntries();
+          if (allEntries.length && !dataReady) {
+            dataReady = true;
+            setBusy(false);
+            $("heroHint").textContent = "此刻的你，會遇見哪一份小小幸福？";
+          }
+          console.info("微光星球已同步 Google 試算表資料。");
+        } catch (error) {
+          console.warn("Google 試算表同步失敗，先使用 happiness.json 備援資料：", error);
+        }
+      }
+
+      if (!allEntries.length) {
+        $("heroHint").textContent = "幸福資料暫時無法載入，請稍後再試。";
+        $("actionLabel").textContent = "幸福資料暫時無法載入";
+        $("selectedActionLabel").textContent = "幸福資料暫時無法載入";
+      }
+    }
+
+    function getPool() {
+      return activeCategory === "全部微光"
+        ? allEntries
+        : allEntries.filter(entry => entry.category === activeCategory);
+    }
+
+    function chooseEntry() {
+      const pool = getPool();
+      if (!pool.length) return null;
+      const lastId = lastByCategory[activeCategory];
+      let choices = pool.filter(entry => entry.id !== lastId);
+      if (!choices.length) choices = pool;
+      const pick = choices[Math.floor(Math.random() * choices.length)];
+      lastByCategory[activeCategory] = pick.id;
+      return pick;
+    }
+
+    function showEntry(entry) {
+      if (!entry) return;
+      currentEntry = entry;
+      $("cardCategory").textContent = categoryMeta[entry.category].label;
+      $("cardContent").textContent = `「${entry.text}」`;
+      card.classList.remove("card-enter");
+      card.classList.add("show");
+      void card.offsetWidth;
+      card.classList.add("card-enter");
+      $("heroHint").textContent = "一份小小的幸福，正在夜空中向你浮現。";
+      card.scrollIntoView({ behavior: window.matchMedia("(max-width: 700px)").matches ? "smooth" : "auto", block: "nearest" });
+    }
+
+    function flashTheWholeSky() {
+      skyFlash.classList.remove("active");
+      void skyFlash.offsetWidth;
+      skyFlash.classList.add("active");
+      window.setTimeout(() => skyFlash.classList.remove("active"), 1500);
+    }
+
+    function setBusy(busy) {
+      meetBtn.disabled = busy;
+      meetSelectedBtn.disabled = busy;
+      realmMeetBtn.disabled = busy;
+      $("realmBackBtn").disabled = busy;
+      $("realmMapBtn").disabled = busy;
+      document.querySelectorAll(".category-card").forEach(button => { button.disabled = busy; });
+      meetBtn.setAttribute("aria-busy", String(busy));
+      meetSelectedBtn.setAttribute("aria-busy", String(busy));
+      realmMeetBtn.setAttribute("aria-busy", String(busy));
+      $("actionLabel").textContent = busy ? "微光正在靠近…" : "靠近一顆微光";
+      $("selectedActionLabel").textContent = busy ? "星光正穿越夜空…" : "在全部星域遇見幸福";
+      $("realmActionLabel").textContent = busy ? "星光正穿越夜空…" : "再遇見一點幸福";
+    }
+
+    function enterRealm(category) {
+      if (isAnimating || !categoryMeta[category]) return;
+      lastRealmTrigger = document.activeElement;
+      activeCategory = category;
+      isRealmOpen = true;
+      card.classList.remove("show", "card-enter");
+      actions.classList.remove("show");
+      const meta = categoryMeta[category];
+      realmScreen.dataset.category = category;
+      $("realmKicker").textContent = meta.kicker;
+      $("realmTitle").textContent = meta.title;
+      $("realmDescription").textContent = meta.intro;
+      $("realmMemoryCategory").textContent = meta.label;
+      $("realmPrompt").textContent = meta.description;
+      $("realmActionLabel").textContent = `遇見${meta.label}`;
+      realmMemory.classList.remove("show");
+      realmAfterActions.classList.remove("show");
+      realmScreen.classList.remove("revealing");
+      realmScreen.classList.add("active");
+      realmScreen.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      document.querySelectorAll(".category-card").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.category === category)));
+      window.setTimeout(() => $("realmBackBtn").focus(), 120);
+    }
+
+    function exitRealm() {
+      if (isAnimating) return;
+      isRealmOpen = false;
+      activeCategory = "全部微光";
+      realmScreen.classList.remove("active", "revealing");
+      realmScreen.setAttribute("aria-hidden", "true");
+      realmStage.classList.remove("meteor-active");
+      realmFlash.classList.remove("active");
+      realmMemory.classList.remove("show");
+      realmAfterActions.classList.remove("show");
+      document.body.style.overflow = "";
+      document.querySelectorAll(".category-card").forEach(button => button.setAttribute("aria-pressed", "false"));
+      $("chooseNote").innerHTML = "也可以留在星球中央，遇見來自所有星域的一份幸福。";
+      document.getElementById("explore").scrollIntoView({ behavior: "smooth", block: "center" });
+      window.setTimeout(() => {
+        if (lastRealmTrigger && document.body.contains(lastRealmTrigger)) lastRealmTrigger.focus({ preventScroll: true });
+      }, 680);
+    }
+
+    function showRealmEntry(entry) {
+      if (!entry) return;
+      $("realmMemoryCategory").textContent = categoryMeta[entry.category].label;
+      $("realmMemoryText").textContent = `「${entry.text}」`;
+      realmMemory.classList.remove("show");
+      realmScreen.classList.add("revealing");
+      realmAfterActions.classList.remove("show");
+      void realmMemory.offsetWidth;
+      realmMemory.classList.add("show");
+      $("realmPrompt").textContent = "一份小小的幸福，正在星域裡亮起。";
+    }
+
+    function meetLight() {
+      if (!dataReady || isAnimating) return;
+      isAnimating = true;
+      const entry = chooseEntry();
+      const inRealm = isRealmOpen && realmScreen.classList.contains("active");
+      const activeStage = inRealm ? realmStage : stage;
+      const activeFlash = inRealm ? realmFlash : skyFlash;
+      setBusy(true);
+      card.classList.remove("show", "card-enter");
+      actions.classList.remove("show");
+      realmMemory.classList.remove("show");
+      realmAfterActions.classList.remove("show");
+      activeStage.classList.remove("meteor-active");
+      activeFlash.classList.remove("active");
+      void activeStage.offsetWidth;
+      activeStage.classList.add("meteor-active");
+      $("heroHint").textContent = inRealm ? "一顆微光，正穿越星域向你靠近…" : "一顆微光，正穿越夜空向你靠近…";
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // 流星、星球與夜空共用同一條時間軸，像同一道微光照亮整個星域。
+      activeFlash.classList.add("active");
+      window.setTimeout(() => {
+        if (inRealm) {
+          showRealmEntry(entry);
+        } else {
+          showEntry(entry);
+        }
+        activeStage.classList.remove("meteor-active");
+        $("actionLabel").textContent = "幸福正在夜空中停留…";
+        $("selectedActionLabel").textContent = "幸福正在夜空中停留…";
+        $("realmActionLabel").textContent = "幸福正在星域中停留…";
+
+        // 讓幸福文字在場景中停留，再慢慢淡回星空；完成後才恢復操作。
+        window.setTimeout(() => {
+          if (inRealm) {
+            realmMemory.classList.remove("show");
+            realmScreen.classList.remove("revealing");
+            realmAfterActions.classList.add("show");
+            $("realmPrompt").textContent = "這份微光，願意在你心裡多停留一會兒。";
+          } else {
+            card.classList.remove("show", "card-enter");
+            actions.classList.add("show");
+            $("heroHint").textContent = "願這份微光，在你心裡停留一會兒。";
+          }
+          setBusy(false);
+          isAnimating = false;
+        }, reduceMotion ? 180 : 9100);
+      }, reduceMotion ? 220 : 1750);
+    }
+
+    function updateSelection(category) {
+      activeCategory = category;
+      const selectedName = category === "全部微光" ? "全部微光" : categoryMeta[category].label;
+      $("chooseNote").innerHTML = category === "全部微光"
+        ? "也可以留在星球中央，遇見來自所有星域的一份幸福。"
+        : `目前探索：<strong>${selectedName}</strong>。`;
+      $("actionLabel").textContent = "靠近一顆微光";
+      $("selectedActionLabel").textContent = "在全部星域遇見幸福";
+      $("heroHint").textContent = "此刻的你，會遇見哪一份小小幸福？";
+      if (currentEntry) {
+        card.classList.remove("show");
+        actions.classList.remove("show");
+      }
+    }
+
+    // 每次點擊都有一圈很淡的光波回饋，讓按鍵更有觸感。
+    document.querySelectorAll("button").forEach(button => {
+      button.addEventListener("click", event => {
+        if (button.disabled) return;
+        const rect = button.getBoundingClientRect();
+        const ripple = document.createElement("span");
+        ripple.className = "ripple";
+        ripple.style.left = `${event.clientX ? event.clientX - rect.left : rect.width / 2}px`;
+        ripple.style.top = `${event.clientY ? event.clientY - rect.top : rect.height / 2}px`;
+        button.appendChild(ripple);
+        window.setTimeout(() => ripple.remove(), 620);
+      });
+    });
+
+    document.querySelectorAll(".category-card").forEach(button => {
+      button.addEventListener("click", () => enterRealm(button.dataset.category));
+    });
+    meetBtn.addEventListener("click", () => { updateSelection("全部微光"); meetLight(); });
+    meetSelectedBtn.addEventListener("click", () => { updateSelection("全部微光"); meetLight(); });
+    $("againBtn").addEventListener("click", meetLight);
+    $("allBtn").addEventListener("click", () => {
+      updateSelection("全部微光");
+      document.getElementById("explore").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    realmMeetBtn.addEventListener("click", meetLight);
+    $("realmAgainBtn").addEventListener("click", meetLight);
+    $("realmBackBtn").addEventListener("click", exitRealm);
+    $("realmMapBtn").addEventListener("click", exitRealm);
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && isRealmOpen) exitRealm();
+    });
+
+    // 桌機使用香檳金星芒取代一般游標；輕盈星塵只在滑鼠移動時短暫出現。
+    // 觸控裝置不啟用自訂游標，避免影響手機操作。
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const starCursor = $("starCursor");
+      let lastDustTime = 0;
+      let lastDustX = -100;
+      let lastDustY = -100;
+
+      function leaveDust(x, y) {
+        const dust = document.createElement("span");
+        dust.className = "cursor-dust";
+        dust.textContent = Math.random() > .45 ? "✧" : "·";
+        dust.style.left = `${x}px`;
+        dust.style.top = `${y}px`;
+        dust.style.fontSize = `${7 + Math.random() * 5}px`;
+        dust.style.setProperty("--drift-x", `${Math.round((Math.random() - .5) * 24)}px`);
+        dust.style.setProperty("--drift-y", `${Math.round((Math.random() - .5) * 24 - 5)}px`);
+        document.body.appendChild(dust);
+        dust.addEventListener("animationend", () => dust.remove(), { once: true });
+      }
+
+      window.addEventListener("pointermove", event => {
+        if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+        starCursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
+        starCursor.classList.add("visible");
+        const overControl = event.target instanceof Element && !!event.target.closest("button, a, [role='button']");
+        starCursor.classList.toggle("hovering", overControl);
+
+        const now = performance.now();
+        const distance = Math.hypot(event.clientX - lastDustX, event.clientY - lastDustY);
+        if (now - lastDustTime > 72 && distance > 7) {
+          leaveDust(event.clientX, event.clientY);
+          lastDustTime = now;
+          lastDustX = event.clientX;
+          lastDustY = event.clientY;
+        }
+      }, { passive: true });
+
+      window.addEventListener("pointerdown", event => {
+        if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+        starCursor.classList.remove("clicking");
+        void starCursor.offsetWidth;
+        starCursor.classList.add("clicking");
+      });
+      window.addEventListener("pointerup", () => starCursor.classList.remove("clicking"));
+      window.addEventListener("pointerleave", () => starCursor.classList.remove("visible", "hovering", "clicking"));
+      window.addEventListener("blur", () => starCursor.classList.remove("visible", "hovering", "clicking"));
+    }
+
+    // 啟動時載入獨立 JSON 備援資料，並在已設定 Apps Script 網址時合併試算表核准的新回答。
+    loadHappinessData();
+  </script>
+</body>
+</html>
