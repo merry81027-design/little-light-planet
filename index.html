@@ -160,10 +160,10 @@
     .joy-card.card-enter .card-content { animation-delay: .18s; }
     .joy-card.card-enter .card-foot { animation-delay: .36s; }
     @keyframes skyMessageJourney {
-      0% { opacity: 0; transform: translateY(12px) scale(.99); filter: blur(7px); }
-      14% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-      70% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-      100% { opacity: 0; transform: translateY(-7px) scale(1.01); filter: blur(3px); }
+      0% { opacity: 0; transform: translateY(10px) scale(.99); }
+      14% { opacity: 1; transform: translateY(0) scale(1); }
+      70% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-7px) scale(1.008); }
     }
     @keyframes wordsArrive { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
     .main-action {
@@ -185,18 +185,21 @@
     @keyframes waitingSpark { to { opacity: .45; transform: scale(.78); } }
     .hero-hint { color: #8995b0; font-size: 11px; letter-spacing: .08em; margin-top: 13px; }
     .reveal-wrap { width: min(620px, calc(100% - 32px)); margin: -4px auto 0; min-height: 0; }
+    /* 首頁幸福文字直接覆蓋在中央星球正前方，與沉浸式星域使用相同的揭曉位置。 */
     .joy-card {
-      position: relative; border: 0; border-radius: 0; padding: 0 18px; margin: 0 auto;
-      background: transparent; color: var(--ink); box-shadow: none; text-align: center;
-      transform: translateY(12px) scale(.99); opacity: 0; pointer-events: none; max-height: 0; overflow: hidden;
-      transition: opacity .8s ease, transform .8s ease, max-height .9s ease, padding .7s ease, margin .7s ease;
+      position: absolute; z-index: 12; inset: 0; width: 100%; max-width: none; box-sizing: border-box;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border: 0; border-radius: 0; padding: 18px clamp(22px, 5vw, 48px); margin: 0;
+      background: radial-gradient(ellipse at center, rgba(8,15,34,.62) 0%, rgba(8,15,34,.34) 48%, transparent 78%);
+      color: var(--ink); box-shadow: none; text-align: center; overflow: hidden;
+      transform: translateY(10px) scale(.99); opacity: 0; visibility: hidden; pointer-events: none;
     }
-    .joy-card.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: none; max-height: 460px; padding: 24px 18px 18px; margin: 0 auto 10px; }
+    .joy-card.show { visibility: visible; }
     .joy-card::before { content: "✧"; position: absolute; right: 50%; top: 0; transform: translateX(50%); color: var(--gold); font-size: 19px; text-shadow: 0 0 18px rgba(231, 211, 164, .8); }
     .card-top { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; }
     .card-kicker { color: rgba(214, 198, 161, .82); font: 9px "DM Sans", sans-serif; letter-spacing: .25em; }
     .card-category { color: #c6c4df; border: 0; border-radius: 0; padding: 0; font-size: 10px; letter-spacing: .15em; }
-    .card-content { max-width: 620px; margin: 0 auto; color: #f5f0e5; font-family: var(--serif); font-size: clamp(20px, 3.2vw, 27px); font-weight: 400; text-align: center; line-height: 1.95; padding: 15px 3px 18px; letter-spacing: .055em; overflow-wrap: anywhere; text-shadow: 0 0 18px rgba(224, 219, 242, .24), 0 0 38px rgba(194, 187, 229, .15); }
+    .card-content { width: min(520px, 100%); margin: 0 auto; color: #f5f0e5; font-family: var(--serif); font-size: clamp(20px, 3.1vw, 27px); font-weight: 400; text-align: center; line-height: 1.78; padding: 13px 3px 16px; letter-spacing: .035em; white-space: pre-line; word-break: normal; line-break: strict; overflow-wrap: break-word; text-wrap: pretty; text-shadow: 0 0 18px rgba(224, 219, 242, .24), 0 0 38px rgba(194, 187, 229, .15); }
     .card-foot { display: flex; align-items: center; justify-content: center; gap: 8px; color: #9da8c1; font-size: 10px; letter-spacing: .12em; }
     .card-foot span { color: var(--gold); text-shadow: 0 0 12px rgba(231, 211, 164, .6); }
     .reveal-actions { display: flex; justify-content: center; gap: 10px; margin-bottom: 38px; opacity: 0; max-height: 0; overflow: hidden; transition: opacity .75s ease, max-height .75s ease; }
@@ -247,8 +250,8 @@
     .explore-action { min-width: 250px; padding: 12px 22px; font-size: 12px; }
 
     /* 沉浸式星域：進入後以全螢幕場景呈現，每個感官星域有獨立色彩與環境元素。 */
-    .realm-screen { --realm-accent:#e7d3a4; --realm-glow:rgba(231,211,164,.18); --realm-bg:#111a31; position:fixed; inset:0; z-index:70; display:flex; align-items:stretch; justify-content:center; overflow-x:hidden; overflow-y:auto; padding:0; background:radial-gradient(ellipse at 50% 43%,var(--realm-glow),transparent 54%),linear-gradient(160deg,#111a31,#0b1225 78%); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .65s ease, visibility .65s ease; }
-    .realm-screen.active { opacity:1; visibility:visible; pointer-events:auto; }
+    .realm-screen { --realm-accent:#e7d3a4; --realm-glow:rgba(231,211,164,.18); --realm-bg:#111a31; position:fixed; inset:0; z-index:70; display:flex; align-items:stretch; justify-content:center; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; padding:0; background:#0b1225; opacity:0; visibility:hidden; pointer-events:none; contain:layout paint; will-change:opacity; transition:opacity .36s ease, visibility 0s linear .36s; }
+    .realm-screen.active { opacity:1; visibility:visible; pointer-events:auto; transition:opacity .36s ease; }
     .realm-screen::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.5; background:radial-gradient(ellipse at 18% 24%,var(--realm-glow),transparent 35%),radial-gradient(ellipse at 84% 76%,rgba(140,151,207,.08),transparent 32%); }
     .realm-screen[data-category="看見"] { --realm-accent:#92d9ed; --realm-glow:rgba(83,181,223,.2); --realm-bg:#0d2038; }
     .realm-screen[data-category="聽見"] { --realm-accent:#c4b1f1; --realm-glow:rgba(156,122,217,.21); --realm-bg:#1a173b; }
@@ -256,11 +259,13 @@
     .realm-screen[data-category="嚐到"] { --realm-accent:#f0c98d; --realm-glow:rgba(221,157,99,.2); --realm-bg:#2c1c2d; }
     .realm-screen[data-category="摸到"] { --realm-accent:#b9ccef; --realm-glow:rgba(126,161,218,.2); --realm-bg:#14233b; }
     .realm-screen[data-category="幸福時刻"] { --realm-accent:#efdfad; --realm-glow:rgba(225,190,115,.19); --realm-bg:#211c36; }
-    .realm-screen .realm-backdrop { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 44%,var(--realm-glow),transparent 48%),linear-gradient(160deg,var(--realm-bg),#0a1122 88%); transition:background 1s ease; }
+    .realm-screen .realm-backdrop { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 44%,var(--realm-glow),transparent 48%),linear-gradient(160deg,var(--realm-bg),#0a1122 88%); }
     .realm-flash { position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; background:radial-gradient(ellipse at 50% 42%,rgba(255,247,222,.33),var(--realm-glow) 34%,transparent 75%),rgba(235,239,255,.08); mix-blend-mode:screen; }
     .realm-flash.active { animation:skyWideFlash 1.45s cubic-bezier(.34,.08,.28,1) both; }
     .realm-shell { position:relative; z-index:4; display:flex; flex-direction:column; width:min(1180px,100%); min-height:100vh; min-height:100dvh; padding:26px 34px 28px; }
-    .realm-star-field { z-index:1; opacity:.78; }
+    .realm-star-field { z-index:1; opacity:.72; }
+    /* 星域內的星點採靜態微光，避免切換全螢幕時同時啟動大量動畫。 */
+    .realm-star-field .star-dot { animation:none; box-shadow:0 0 5px rgba(231,211,164,.32); }
     .realm-header { display:flex; align-items:center; justify-content:space-between; gap:18px; border-bottom:1px solid rgba(220,226,245,.13); padding:0 0 17px; }
     .realm-back { border:1px solid rgba(220,226,245,.22); color:#d0d7e8; border-radius:999px; padding:9px 15px; background:rgba(24,34,59,.45); font-size:11px; letter-spacing:.08em; cursor:pointer; transition:.25s ease; }
     .realm-back:hover { color:var(--realm-accent); border-color:color-mix(in srgb,var(--realm-accent) 55%,transparent); background:rgba(255,255,255,.06); }
@@ -278,7 +283,7 @@
     .realm-orbit { position:absolute; width:76%; height:34%; border:1px solid color-mix(in srgb,var(--realm-accent) 25%,transparent); border-radius:50%; transform:rotate(-17deg); box-shadow:0 0 16px var(--realm-glow); }
     .realm-orbit.orbit-b { width:90%; height:48%; transform:rotate(22deg); opacity:.6; }
     .realm-orbit.orbit-c { width:60%; height:25%; transform:rotate(63deg); opacity:.46; }
-    .realm-world-halo { position:absolute; width:clamp(220px,34vw,340px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,var(--realm-glow),transparent 68%); filter:blur(10px); opacity:.8; animation:realmHaloFloat 8s ease-in-out infinite; }
+    .realm-world-halo { position:absolute; width:clamp(220px,34vw,340px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,var(--realm-glow),transparent 68%); opacity:.8; transform:translateZ(0); animation:realmHaloFloat 8s ease-in-out infinite; }
     .realm-world { position:relative; width:clamp(170px,25vw,248px); aspect-ratio:1; border-radius:50%; overflow:hidden; background:radial-gradient(circle at 30% 24%,color-mix(in srgb,var(--realm-accent) 80%,white) 0%,transparent 7%),radial-gradient(ellipse at 32% 30%,color-mix(in srgb,var(--realm-accent) 70%,#7187bd) 0%,transparent 34%),radial-gradient(ellipse at 68% 72%,#242f59 0%,transparent 60%),linear-gradient(145deg,color-mix(in srgb,var(--realm-accent) 32%,#39436b),#202b4e 70%); box-shadow:inset -30px -20px 48px rgba(3,8,24,.54),inset 12px 10px 28px rgba(239,240,255,.16),0 0 60px var(--realm-glow),0 0 115px color-mix(in srgb,var(--realm-glow) 65%,transparent); animation:realmWorldFloat 8s ease-in-out infinite; transition:filter .5s ease; }
     .realm-world::before { content:""; position:absolute; inset:13% 8% 49% 12%; border-radius:50%; background:linear-gradient(145deg,rgba(255,255,255,.21),transparent); filter:blur(8px); transform:rotate(-24deg); }
     .realm-world::after { content:""; position:absolute; left:-15%; top:47%; width:130%; height:28%; border-top:8px solid color-mix(in srgb,var(--realm-accent) 20%,transparent); border-radius:50%; transform:rotate(-23deg); filter:blur(4px); }
@@ -307,7 +312,7 @@
       position:absolute; z-index:12; inset:0; width:100%; max-width:100%; box-sizing:border-box;
       display:flex; flex-direction:column; align-items:center; justify-content:center;
       padding:20px clamp(18px,5vw,42px); text-align:center; opacity:0; visibility:hidden;
-      pointer-events:none; filter:blur(7px);
+      pointer-events:none;
     }
     .realm-memory.show { visibility:visible; animation:realmMemoryJourney 9s ease-in-out both; }
     .realm-memory::before {
@@ -320,14 +325,14 @@
       width:min(520px,100%); margin:13px auto 12px; color:#faf6ec;
       font:400 clamp(20px,3.2vw,29px)/1.75 var(--serif); letter-spacing:.06em;
       text-shadow:0 0 18px var(--realm-glow),0 0 44px rgba(206,211,241,.3),0 2px 18px rgba(4,9,22,.55);
-      overflow-wrap:anywhere;
+      white-space:pre-line; word-break:normal; line-break:strict; overflow-wrap:break-word; text-wrap:pretty;
     }
     .realm-memory-foot { color:#c1c8d8; font-size:10px; letter-spacing:.12em; text-shadow:0 1px 12px rgba(4,9,22,.65); }
     @keyframes realmMemoryJourney {
-      0% { opacity:0; transform:translateY(15px) scale(.985); filter:blur(8px); }
-      15% { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
-      70% { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
-      100% { opacity:0; transform:translateY(-13px) scale(1.012); filter:blur(4px); }
+      0% { opacity:0; transform:translateY(13px) scale(.99); }
+      15% { opacity:1; transform:translateY(0) scale(1); }
+      70% { opacity:1; transform:translateY(0) scale(1); }
+      100% { opacity:0; transform:translateY(-10px) scale(1.008); }
     }
     .realm-controls { position:relative; z-index:12; display:flex; flex-direction:column; align-items:center; gap:12px; padding-bottom:5px; }
     .realm-prompt { color:#929fba; font-size:11px; letter-spacing:.08em; transition:opacity .5s ease; }
@@ -417,8 +422,11 @@
         100% { opacity: 0; transform: translate3d(-88px,52px,0) rotate(-35deg) scaleX(1); }
       }
       .main-action { min-width: 218px; padding: 13px 21px; }
-      .joy-card { padding: 0 12px; }
-      .joy-card.show { max-height: 500px; padding: 22px 12px 16px; }
+      .joy-card { padding: 14px 25px; }
+      .card-kicker { font-size:8px; letter-spacing:.18em; }
+      .card-category { font-size:9px; letter-spacing:.1em; }
+      .card-content { width:min(100%, 330px); font-size:clamp(16px,4.6vw,19px); line-height:1.68; letter-spacing:.018em; padding:10px 0 12px; }
+      .card-foot { font-size:8px; letter-spacing:.05em; gap:5px; }
       .section { padding: 53px 0 58px; }
       .category-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .category-card { min-height: 190px; padding: 13px 10px 16px; }
@@ -428,10 +436,16 @@
       .category-caption { font-size: 9px; }
       .realm-shell { padding:18px 17px 22px; }
       .realm-header { padding-bottom:13px; }
-      .realm-world-stage { height:clamp(270px,42vh,360px); width:96vw; }
-      .realm-memory { padding:16px 22px; }
-      .realm-memory-text { width:min(460px,100%); font-size:clamp(18px,4.8vw,24px); line-height:1.72; margin:10px auto; }
-      .realm-memory-foot { font-size:9px; letter-spacing:.08em; }
+      .realm-world-stage { height:clamp(270px,42vh,360px); width:96vw; contain:layout paint; }
+      .realm-world-halo { width:clamp(205px,67vw,280px); }
+      .realm-memory { padding:12px 24px; }
+      .realm-memory::before { inset:19% 3%; filter:none; background:radial-gradient(ellipse at center,rgba(8,15,34,.66) 0%,rgba(8,15,34,.38) 54%,transparent 82%); }
+      .realm-memory-text { width:min(100%, 340px); max-height:54%; overflow-y:auto; overscroll-behavior:contain; font-size:clamp(16px,4.65vw,20px); line-height:1.66; letter-spacing:.02em; margin:9px auto; }
+      .realm-memory-foot { font-size:8px; letter-spacing:.04em; }
+      .realm-screen { transition:opacity .3s ease, visibility 0s linear .3s; }
+      .realm-screen.active { transition:opacity .3s ease; }
+      .realm-world::before, .realm-world::after { filter:none; }
+      .realm-deco { filter:none !important; }
     }
     @media (max-width: 390px) {
       nav { gap: 10px; }
@@ -447,6 +461,10 @@
       .realm-brand { font-size:8px; }
       .realm-title { font-size:25px; }
       .realm-description { max-width:310px; }
+      .joy-card { padding:10px 23px; }
+      .card-content { width:min(100%, 300px); font-size:16px; line-height:1.62; }
+      .realm-memory { padding:10px 24px; }
+      .realm-memory-text { font-size:16px; line-height:1.6; }
       .realm-after-actions { flex-wrap:wrap; justify-content:center; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -479,13 +497,21 @@
           <h1 id="heroTitle">今天，來遇見一點微光吧。</h1>
           <p class="hero-sub">在平凡的日子裡，藏著一些尚未發掘的小小幸福。<br>讓一份來自別人的分享，帶你看見身邊的微光。</p>
 
-          <div class="planet-stage" id="planetStage" aria-hidden="true">
-            <div class="orbit one"></div><div class="orbit two"></div><div class="orbit three"></div>
-            <div class="planet-halo"></div>
-            <div class="planet"><div class="planet-core"></div></div>
-            <div class="meteor-layer"><span class="meteor" id="meteor"></span></div>
-            <span class="satellite"></span><span class="satellite small"></span>
-            <span class="cross-star a">✧</span><span class="cross-star b">✦</span>
+          <div class="planet-stage" id="planetStage">
+            <div class="orbit one" aria-hidden="true"></div><div class="orbit two" aria-hidden="true"></div><div class="orbit three" aria-hidden="true"></div>
+            <div class="planet-halo" aria-hidden="true"></div>
+            <div class="planet" aria-hidden="true"><div class="planet-core"></div></div>
+            <div class="meteor-layer" aria-hidden="true"><span class="meteor" id="meteor"></span></div>
+            <span class="satellite" aria-hidden="true"></span><span class="satellite small" aria-hidden="true"></span>
+            <span class="cross-star a" aria-hidden="true">✧</span><span class="cross-star b" aria-hidden="true">✦</span>
+            <article class="joy-card" id="joyCard" aria-label="遇見的幸福" aria-live="polite" aria-atomic="true">
+              <div class="card-top">
+                <span class="card-kicker">A LITTLE MOMENT OF JOY</span>
+                <span class="card-category" id="cardCategory">幸福時刻</span>
+              </div>
+              <div class="card-content" id="cardContent"></div>
+              <div class="card-foot"><span>✧</span> 這份來自他人的微光，希望也能帶給你溫暖 <span>✧</span></div>
+            </article>
           </div>
 
           <button class="main-action" id="meetBtn" type="button">
@@ -494,15 +520,7 @@
           <div class="hero-hint" id="heroHint">此刻的你，會遇見哪一份小小幸福？</div>
         </section>
 
-        <section class="reveal-wrap" aria-live="polite" aria-atomic="true">
-          <article class="joy-card" id="joyCard" aria-label="遇見的幸福">
-            <div class="card-top">
-              <span class="card-kicker">A LITTLE MOMENT OF JOY</span>
-              <span class="card-category" id="cardCategory">幸福時刻</span>
-            </div>
-            <div class="card-content" id="cardContent"></div>
-            <div class="card-foot"><span>✧</span> 這份來自他人的微光，希望也能帶給你溫暖 <span>✧</span></div>
-          </article>
+        <section class="reveal-wrap">
           <div class="reveal-actions" id="revealActions">
             <button class="soft-button" id="againBtn" type="button">再遇見一點幸福　↗</button>
             <button class="soft-button" id="allBtn" type="button">回到全部星域</button>
@@ -661,9 +679,14 @@
     $("actionLabel").textContent = "正在整理幸福資料…";
     $("selectedActionLabel").textContent = "正在整理幸福資料…";
 
-    // Decorative stars are generated locally; no external image assets are required.
+    // 裝飾星點以 DocumentFragment 批次建立；手機減量，星域內改用靜態星點，降低進場時的繪製負擔。
+    const compactDevice = window.matchMedia("(max-width: 700px)").matches;
     const starField = $("starField");
-    for (let i = 0; i < 95; i++) {
+    const homeStars = document.createDocumentFragment();
+    const realmStars = document.createDocumentFragment();
+    const homeStarCount = compactDevice ? 46 : 72;
+    const realmStarCount = compactDevice ? 28 : 42;
+    for (let i = 0; i < homeStarCount; i++) {
       const star = document.createElement("span");
       star.className = `star-dot${i % 11 === 0 ? " large" : ""}`;
       star.style.left = `${(i * 37.71 + (i % 7) * 11) % 100}%`;
@@ -671,12 +694,18 @@
       star.style.setProperty("--duration", `${3 + (i % 5)}s`);
       star.style.setProperty("--delay", `${-(i % 8) * .55}s`);
       star.style.setProperty("--opacity", `${.22 + (i % 6) * .11}`);
-      starField.appendChild(star);
-      const realmStar = star.cloneNode(false);
+      homeStars.appendChild(star);
+    }
+    for (let i = 0; i < realmStarCount; i++) {
+      const realmStar = document.createElement("span");
+      realmStar.className = `star-dot${i % 10 === 0 ? " large" : ""}`;
       realmStar.style.left = `${(i * 43.19 + (i % 5) * 13) % 100}%`;
       realmStar.style.top = `${(i * 53.77 + (i % 8) * 9) % 100}%`;
-      $("realmStarField").appendChild(realmStar);
+      realmStar.style.setProperty("--opacity", `${.2 + (i % 5) * .12}`);
+      realmStars.appendChild(realmStar);
     }
+    starField.appendChild(homeStars);
+    $("realmStarField").appendChild(realmStars);
 
     function normalizeHappinessData(source) {
       const normalized = {};
@@ -811,17 +840,24 @@
       return pick;
     }
 
+    function formatMemoryQuote(text) {
+      const clean = String(text ?? "").replace(/\s+/g, " ").trim();
+      const mobileText = window.matchMedia("(max-width: 700px)").matches
+        ? clean.replace(/([，。！？；：、])(?=.)/g, "$1\n")
+        : clean;
+      return `「${mobileText}」`;
+    }
+
     function showEntry(entry) {
       if (!entry) return;
       currentEntry = entry;
       $("cardCategory").textContent = categoryMeta[entry.category].label;
-      $("cardContent").textContent = `「${entry.text}」`;
+      $("cardContent").textContent = formatMemoryQuote(entry.text);
       card.classList.remove("card-enter");
       card.classList.add("show");
       void card.offsetWidth;
       card.classList.add("card-enter");
       $("heroHint").textContent = "一份小小的幸福，正在夜空中向你浮現。";
-      card.scrollIntoView({ behavior: window.matchMedia("(max-width: 700px)").matches ? "smooth" : "auto", block: "nearest" });
     }
 
     function flashTheWholeSky() {
@@ -864,11 +900,13 @@
       realmMemory.classList.remove("show");
       realmAfterActions.classList.remove("show");
       realmScreen.classList.remove("revealing");
-      realmScreen.classList.add("active");
       realmScreen.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
       document.querySelectorAll(".category-card").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.category === category)));
-      window.setTimeout(() => $("realmBackBtn").focus(), 120);
+      requestAnimationFrame(() => {
+        realmScreen.classList.add("active");
+        window.setTimeout(() => $("realmBackBtn").focus({ preventScroll: true }), 80);
+      });
     }
 
     function exitRealm() {
@@ -893,7 +931,7 @@
     function showRealmEntry(entry) {
       if (!entry) return;
       $("realmMemoryCategory").textContent = categoryMeta[entry.category].label;
-      $("realmMemoryText").textContent = `「${entry.text}」`;
+      $("realmMemoryText").textContent = formatMemoryQuote(entry.text);
       realmMemory.classList.remove("show");
       realmScreen.classList.add("revealing");
       realmAfterActions.classList.remove("show");
